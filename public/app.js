@@ -3,7 +3,7 @@
  */
 const STORAGE_KEY = "cv-studio-v2";
 const THEME_KEY = "cv-studio-theme";
-const LEVELS = ["Básico", "Intermedio", "Avanzado", "Nativo / bilingüe"];
+const LEVELS = ["Basic", "Intermediate", "Advanced", "Native / bilingual"];
 const A4_W = 794;
 const A4_H = 1123;
 
@@ -15,7 +15,7 @@ const defaultState = () => ({
   experience: [{ company: "", role: "", start: "", end: "", current: false, description: "" }],
   education: [{ institution: "", degree: "", start: "", end: "" }],
   skills: [],
-  languages: [{ name: "", level: "Intermedio" }],
+  languages: [{ name: "", level: "Intermediate" }],
   certifications: []
 });
 
@@ -44,7 +44,7 @@ function linkOrText(value) {
 }
 function dates(start, end, current) {
   const a = start || "";
-  const b = current ? "Actualidad" : (end || "");
+  const b = current ? "Present" : (end || "");
   if (!a && !b) return "";
   if (a && b) return `${a} – ${b}`;
   return a || b;
@@ -74,7 +74,7 @@ function completion() {
 function updateProgress() {
   const { pct, done, total } = completion();
   $("progressFill").style.width = pct + "%";
-  $("progressText").textContent = `Completado ${pct}%`;
+  $("progressText").textContent = `Complete ${pct}%`;
   $("progressHint").textContent = `${done}/${total}`;
 }
 
@@ -88,9 +88,9 @@ function swap(arr, i, dir) {
 
 function tools(kind, i, len) {
   return `<div class="item-tools">
-    <button type="button" data-move="${kind}" data-i="${i}" data-dir="-1" ${i === 0 ? "disabled" : ""} aria-label="Subir">↑</button>
-    <button type="button" data-move="${kind}" data-i="${i}" data-dir="1" ${i === len - 1 ? "disabled" : ""} aria-label="Bajar">↓</button>
-    ${len > 1 || kind === "cert" ? `<button type="button" class="rm" data-remove="${kind}" data-i="${i}" aria-label="Quitar">×</button>` : ""}
+    <button type="button" data-move="${kind}" data-i="${i}" data-dir="-1" ${i === 0 ? "disabled" : ""} aria-label="Move up">↑</button>
+    <button type="button" data-move="${kind}" data-i="${i}" data-dir="1" ${i === len - 1 ? "disabled" : ""} aria-label="Move down">↓</button>
+    ${len > 1 || kind === "cert" ? `<button type="button" class="rm" data-remove="${kind}" data-i="${i}" aria-label="Remove">×</button>` : ""}
   </div>`;
 }
 
@@ -98,16 +98,16 @@ function expCard(item, i) {
   return `<div class="item-card">
     ${tools("exp", i, state.experience.length)}
     <div class="grid-2">
-      <div class="field"><label>Cargo</label><input type="text" data-exp="${i}" data-k="role" value="${escapeHtml(item.role)}" placeholder="Lead Designer" /></div>
-      <div class="field"><label>Empresa</label><input type="text" data-exp="${i}" data-k="company" value="${escapeHtml(item.company)}" placeholder="Estudio Norte" /></div>
-      <div class="field"><label>Desde</label><input type="text" data-exp="${i}" data-k="start" value="${escapeHtml(item.start)}" placeholder="Mar 2021" /></div>
-      <div class="field"><label>Hasta</label>
-        <input type="text" data-exp="${i}" data-k="end" value="${escapeHtml(item.end)}" placeholder="Actualidad" ${item.current ? "disabled" : ""} />
-        <label style="margin-top:6px;font-weight:500;color:var(--ink)"><input type="checkbox" data-exp-current="${i}" ${item.current ? "checked" : ""} /> Actualidad</label>
+      <div class="field"><label>Role</label><input type="text" data-exp="${i}" data-k="role" value="${escapeHtml(item.role)}" placeholder="Lead Designer" /></div>
+      <div class="field"><label>Company</label><input type="text" data-exp="${i}" data-k="company" value="${escapeHtml(item.company)}" placeholder="Estudio Norte" /></div>
+      <div class="field"><label>From</label><input type="text" data-exp="${i}" data-k="start" value="${escapeHtml(item.start)}" placeholder="Mar 2021" /></div>
+      <div class="field"><label>To</label>
+        <input type="text" data-exp="${i}" data-k="end" value="${escapeHtml(item.end)}" placeholder="Present" ${item.current ? "disabled" : ""} />
+        <label style="margin-top:6px;font-weight:500;color:var(--ink)"><input type="checkbox" data-exp-current="${i}" ${item.current ? "checked" : ""} /> Present</label>
       </div>
       <div class="field full">
-        <label>Descripción</label>
-        <textarea data-exp="${i}" data-k="description" placeholder="Logros e impacto.">${escapeHtml(item.description)}</textarea>
+        <label>Description</label>
+        <textarea data-exp="${i}" data-k="description" placeholder="Impact and achievements.">${escapeHtml(item.description)}</textarea>
     
       </div>
     </div>
@@ -117,10 +117,10 @@ function eduCard(item, i) {
   return `<div class="item-card">
     ${tools("edu", i, state.education.length)}
     <div class="grid-2">
-      <div class="field"><label>Título / programa</label><input type="text" data-edu="${i}" data-k="degree" value="${escapeHtml(item.degree)}" placeholder="Lic. en Diseño" /></div>
-      <div class="field"><label>Institución</label><input type="text" data-edu="${i}" data-k="institution" value="${escapeHtml(item.institution)}" placeholder="UBA" /></div>
-      <div class="field"><label>Desde</label><input type="text" data-edu="${i}" data-k="start" value="${escapeHtml(item.start)}" placeholder="2015" /></div>
-      <div class="field"><label>Hasta</label><input type="text" data-edu="${i}" data-k="end" value="${escapeHtml(item.end)}" placeholder="2019" /></div>
+      <div class="field"><label>Degree / program</label><input type="text" data-edu="${i}" data-k="degree" value="${escapeHtml(item.degree)}" placeholder="B.A. in Design" /></div>
+      <div class="field"><label>School</label><input type="text" data-edu="${i}" data-k="institution" value="${escapeHtml(item.institution)}" placeholder="UBA" /></div>
+      <div class="field"><label>From</label><input type="text" data-edu="${i}" data-k="start" value="${escapeHtml(item.start)}" placeholder="2015" /></div>
+      <div class="field"><label>To</label><input type="text" data-edu="${i}" data-k="end" value="${escapeHtml(item.end)}" placeholder="2019" /></div>
     </div>
   </div>`;
 }
@@ -129,7 +129,7 @@ function langCard(item, i) {
   return `<div class="item-card">
     ${tools("lang", i, state.languages.length)}
     <div class="grid-2">
-      <div class="field"><label>Idioma</label><input type="text" data-lang="${i}" data-k="name" value="${escapeHtml(item.name)}" placeholder="Inglés" /></div>
+      <div class="field"><label>Language</label><input type="text" data-lang="${i}" data-k="name" value="${escapeHtml(item.name)}" placeholder="Spanish" /></div>
       <div class="field"><label>Nivel</label><select data-lang="${i}" data-k="level">${opts}</select></div>
     </div>
   </div>`;
@@ -138,9 +138,9 @@ function certCard(item, i) {
   return `<div class="item-card">
     ${tools("cert", i, state.certifications.length)}
     <div class="grid-2">
-      <div class="field"><label>Certificación</label><input type="text" data-cert="${i}" data-k="name" value="${escapeHtml(item.name)}" placeholder="AWS Solutions Architect" /></div>
-      <div class="field"><label>Emisor</label><input type="text" data-cert="${i}" data-k="issuer" value="${escapeHtml(item.issuer)}" placeholder="Amazon" /></div>
-      <div class="field"><label>Año</label><input type="text" data-cert="${i}" data-k="year" value="${escapeHtml(item.year)}" placeholder="2024" /></div>
+      <div class="field"><label>Certification</label><input type="text" data-cert="${i}" data-k="name" value="${escapeHtml(item.name)}" placeholder="AWS Solutions Architect" /></div>
+      <div class="field"><label>Issuer</label><input type="text" data-cert="${i}" data-k="issuer" value="${escapeHtml(item.issuer)}" placeholder="Amazon" /></div>
+      <div class="field"><label>Year</label><input type="text" data-cert="${i}" data-k="year" value="${escapeHtml(item.year)}" placeholder="2024" /></div>
     </div>
   </div>`;
 }
@@ -151,9 +151,9 @@ function renderFormLists() {
   $("langList").innerHTML = state.languages.map(langCard).join("");
   $("certList").innerHTML = state.certifications.length
     ? state.certifications.map(certCard).join("")
-    : `<p class="hint" style="margin-bottom:8px">Opcional. Añade credenciales relevantes.</p>`;
+    : `<p class="hint" style="margin-bottom:8px">Optional. Add relevant credentials.</p>`;
   $("skillChips").innerHTML = state.skills.map((s, i) =>
-    `<span class="chip">${escapeHtml(s)}<button type="button" data-remove="skill" data-i="${i}" aria-label="Quitar">×</button></span>`
+    `<span class="chip">${escapeHtml(s)}<button type="button" data-remove="skill" data-i="${i}" aria-label="Remove">×</button></span>`
   ).join("");
   setBadge("badgeExp", state.experience.some((e) => e.role || e.company));
   setBadge("badgeEdu", state.education.some((e) => e.degree || e.institution));
@@ -189,15 +189,15 @@ function renderClassic() {
   const edus = state.education.filter((e) => e.degree || e.institution);
   const langs = state.languages.filter((l) => l.name);
   const certs = state.certifications.filter((c) => c.name);
-  return `<div class="c-name">${escapeHtml(p.name || "") || '<span class="ph">Tu nombre</span>'}</div>
-    <div class="c-title">${escapeHtml(p.title || "") || '<span class="ph">Título profesional</span>'}</div>
-    <div class="c-contact">${contact || '<span class="ph">email · teléfono · ubicación</span>'}</div>
-    ${state.summary ? `<h3>Perfil</h3><div class="c-summary">${nl2br(state.summary)}</div>` : ""}
-    ${jobs.length ? `<h3>Experiencia</h3>${jobs.map((e) => `<div class="job"><div class="job-top"><div><div class="job-role">${escapeHtml(e.role || "Cargo")}</div><div class="job-co">${escapeHtml(e.company)}</div></div><div class="job-dates">${escapeHtml(dates(e.start, e.end, e.current))}</div></div>${e.description ? `<p>${nl2br(e.description)}</p>` : ""}</div>`).join("")}` : ""}
-    ${edus.length ? `<h3>Educación</h3>${edus.map((e) => `<div class="job"><div class="job-top"><div><div class="job-role">${escapeHtml(e.degree || "Título")}</div><div class="job-co">${escapeHtml(e.institution)}</div></div><div class="job-dates">${escapeHtml(dates(e.start, e.end, false))}</div></div></div>`).join("")}` : ""}
-    ${state.skills.length ? `<h3>Habilidades</h3><div>${escapeHtml(state.skills.join(" · "))}</div>` : ""}
-    ${langs.length ? `<h3>Idiomas</h3><div>${langs.map((l) => `${escapeHtml(l.name)} (${escapeHtml(l.level)})`).join(" · ")}</div>` : ""}
-    ${certs.length ? `<h3>Certificaciones</h3>${certs.map((c) => `<div class="job"><div class="job-top"><div class="job-role">${escapeHtml(c.name)}</div><div class="job-dates">${escapeHtml(c.year || "")}</div></div><div class="job-co">${escapeHtml(c.issuer || "")}</div></div>`).join("")}` : ""}`;
+  return `<div class="c-name">${escapeHtml(p.name || "") || '<span class="ph">Your name</span>'}</div>
+    <div class="c-title">${escapeHtml(p.title || "") || '<span class="ph">Professional title</span>'}</div>
+    <div class="c-contact">${contact || '<span class="ph">email · phone · location</span>'}</div>
+    ${state.summary ? `<h3>Profile</h3><div class="c-summary">${nl2br(state.summary)}</div>` : ""}
+    ${jobs.length ? `<h3>Experience</h3>${jobs.map((e) => `<div class="job"><div class="job-top"><div><div class="job-role">${escapeHtml(e.role || "Role")}</div><div class="job-co">${escapeHtml(e.company)}</div></div><div class="job-dates">${escapeHtml(dates(e.start, e.end, e.current))}</div></div>${e.description ? `<p>${nl2br(e.description)}</p>` : ""}</div>`).join("")}` : ""}
+    ${edus.length ? `<h3>Education</h3>${edus.map((e) => `<div class="job"><div class="job-top"><div><div class="job-role">${escapeHtml(e.degree || "Degree")}</div><div class="job-co">${escapeHtml(e.institution)}</div></div><div class="job-dates">${escapeHtml(dates(e.start, e.end, false))}</div></div></div>`).join("")}` : ""}
+    ${state.skills.length ? `<h3>Skills</h3><div>${escapeHtml(state.skills.join(" · "))}</div>` : ""}
+    ${langs.length ? `<h3>Languages</h3><div>${langs.map((l) => `${escapeHtml(l.name)} (${escapeHtml(l.level)})`).join(" · ")}</div>` : ""}
+    ${certs.length ? `<h3>Certifications</h3>${certs.map((c) => `<div class="job"><div class="job-top"><div class="job-role">${escapeHtml(c.name)}</div><div class="job-dates">${escapeHtml(c.year || "")}</div></div><div class="job-co">${escapeHtml(c.issuer || "")}</div></div>`).join("")}` : ""}`;
 }
 
 function renderModern() {
@@ -213,17 +213,17 @@ function renderModern() {
     p.linkedin && `<li>${linkOrText(p.linkedin)}</li>`
   ].filter(Boolean).join("");
   return `<aside class="side">
-      <div class="m-name">${escapeHtml(p.name || "") || '<span class="ph">Tu nombre</span>'}</div>
-      <div class="m-title">${escapeHtml(p.title || "") || '<span class="ph">Título profesional</span>'}</div>
-      <h4>Contacto</h4><ul>${sideBits || '<li class="ph" style="color:#fff;opacity:.7">Completa tus datos</li>'}</ul>
-      ${state.skills.length ? `<h4>Habilidades</h4><div>${state.skills.map((s) => `<span class="m-skill">${escapeHtml(s)}</span>`).join("")}</div>` : ""}
-      ${langs.length ? `<h4>Idiomas</h4><ul>${langs.map((l) => `<li>${escapeHtml(l.name)} — ${escapeHtml(l.level)}</li>`).join("")}</ul>` : ""}
+      <div class="m-name">${escapeHtml(p.name || "") || '<span class="ph">Your name</span>'}</div>
+      <div class="m-title">${escapeHtml(p.title || "") || '<span class="ph">Professional title</span>'}</div>
+      <h4>Contact</h4><ul>${sideBits || '<li class="ph" style="color:#fff;opacity:.7">Completa tus datos</li>'}</ul>
+      ${state.skills.length ? `<h4>Skills</h4><div>${state.skills.map((s) => `<span class="m-skill">${escapeHtml(s)}</span>`).join("")}</div>` : ""}
+      ${langs.length ? `<h4>Languages</h4><ul>${langs.map((l) => `<li>${escapeHtml(l.name)} — ${escapeHtml(l.level)}</li>`).join("")}</ul>` : ""}
     </aside>
     <div class="main">
-      ${state.summary ? `<div class="block"><h3>Perfil</h3><p class="m-summary">${nl2br(state.summary)}</p></div>` : ""}
-      ${jobs.length ? `<div class="block"><h3>Experiencia</h3>${jobs.map((e) => `<div class="job"><div class="job-role">${escapeHtml(e.role || "Cargo")}</div><div class="job-meta">${escapeHtml([e.company, dates(e.start, e.end, e.current)].filter(Boolean).join(" · "))}</div>${e.description ? `<p>${nl2br(e.description)}</p>` : ""}</div>`).join("")}</div>` : ""}
-      ${edus.length ? `<div class="block"><h3>Educación</h3>${edus.map((e) => `<div class="job"><div class="job-role">${escapeHtml(e.degree || "Título")}</div><div class="job-meta">${escapeHtml([e.institution, dates(e.start, e.end, false)].filter(Boolean).join(" · "))}</div></div>`).join("")}</div>` : ""}
-      ${certs.length ? `<div class="block"><h3>Certificaciones</h3>${certs.map((c) => `<div class="job"><div class="job-role">${escapeHtml(c.name)}</div><div class="job-meta">${escapeHtml([c.issuer, c.year].filter(Boolean).join(" · "))}</div></div>`).join("")}</div>` : ""}
+      ${state.summary ? `<div class="block"><h3>Profile</h3><p class="m-summary">${nl2br(state.summary)}</p></div>` : ""}
+      ${jobs.length ? `<div class="block"><h3>Experience</h3>${jobs.map((e) => `<div class="job"><div class="job-role">${escapeHtml(e.role || "Role")}</div><div class="job-meta">${escapeHtml([e.company, dates(e.start, e.end, e.current)].filter(Boolean).join(" · "))}</div>${e.description ? `<p>${nl2br(e.description)}</p>` : ""}</div>`).join("")}</div>` : ""}
+      ${edus.length ? `<div class="block"><h3>Education</h3>${edus.map((e) => `<div class="job"><div class="job-role">${escapeHtml(e.degree || "Degree")}</div><div class="job-meta">${escapeHtml([e.institution, dates(e.start, e.end, false)].filter(Boolean).join(" · "))}</div></div>`).join("")}</div>` : ""}
+      ${certs.length ? `<div class="block"><h3>Certifications</h3>${certs.map((c) => `<div class="job"><div class="job-role">${escapeHtml(c.name)}</div><div class="job-meta">${escapeHtml([c.issuer, c.year].filter(Boolean).join(" · "))}</div></div>`).join("")}</div>` : ""}
     </div>`;
 }
 
@@ -235,25 +235,25 @@ function renderCreative() {
   const certs = state.certifications.filter((c) => c.name);
   const contact = [p.email, p.phone, p.location, p.linkedin].filter(Boolean);
   return `<div class="hero">
-      <div class="cr-name">${escapeHtml(p.name || "") || '<span class="ph">Tu nombre</span>'}</div>
-      <div class="cr-title">${escapeHtml(p.title || "") || '<span class="ph">Título profesional</span>'}</div>
-      <div class="cr-contact">${contact.map((c) => `<span>${linkOrText(c)}</span>`).join("") || "<span class='ph'>email · teléfono · web</span>"}</div>
+      <div class="cr-name">${escapeHtml(p.name || "") || '<span class="ph">Your name</span>'}</div>
+      <div class="cr-title">${escapeHtml(p.title || "") || '<span class="ph">Professional title</span>'}</div>
+      <div class="cr-contact">${contact.map((c) => `<span>${linkOrText(c)}</span>`).join("") || "<span class='ph'>email · phone · web</span>"}</div>
     </div>
     <div class="body">
-      ${state.summary ? `<h3>Sobre mí</h3><p class="cr-summary">${nl2br(state.summary)}</p>` : ""}
-      ${jobs.length ? `<h3>Experiencia</h3>${jobs.map((e) => `<div class="job"><div class="job-role">${escapeHtml(e.role || "Cargo")}</div><div class="job-meta">${escapeHtml([e.company, dates(e.start, e.end, e.current)].filter(Boolean).join(" · "))}</div>${e.description ? `<p>${nl2br(e.description)}</p>` : ""}</div>`).join("")}` : ""}
+      ${state.summary ? `<h3>About</h3><p class="cr-summary">${nl2br(state.summary)}</p>` : ""}
+      ${jobs.length ? `<h3>Experience</h3>${jobs.map((e) => `<div class="job"><div class="job-role">${escapeHtml(e.role || "Role")}</div><div class="job-meta">${escapeHtml([e.company, dates(e.start, e.end, e.current)].filter(Boolean).join(" · "))}</div>${e.description ? `<p>${nl2br(e.description)}</p>` : ""}</div>`).join("")}` : ""}
       <div class="two">
-        <div>${edus.length ? `<h3>Educación</h3>${edus.map((e) => `<div class="job"><div class="job-role">${escapeHtml(e.degree || "Título")}</div><div class="job-meta">${escapeHtml([e.institution, dates(e.start, e.end, false)].filter(Boolean).join(" · "))}</div></div>`).join("")}` : ""}</div>
+        <div>${edus.length ? `<h3>Education</h3>${edus.map((e) => `<div class="job"><div class="job-role">${escapeHtml(e.degree || "Degree")}</div><div class="job-meta">${escapeHtml([e.institution, dates(e.start, e.end, false)].filter(Boolean).join(" · "))}</div></div>`).join("")}` : ""}</div>
         <div>
-          ${certs.length ? `<h3>Certificaciones</h3>${certs.map((c) => `<div class="job"><div class="job-role">${escapeHtml(c.name)}</div><div class="job-meta">${escapeHtml([c.issuer, c.year].filter(Boolean).join(" · "))}</div></div>`).join("")}` : ""}
-          ${langs.length ? `<h3>Idiomas</h3>${langs.map((l) => `<div class="job"><div class="job-role">${escapeHtml(l.name)}</div><div class="job-meta">${escapeHtml(l.level)}</div></div>`).join("")}` : ""}
+          ${certs.length ? `<h3>Certifications</h3>${certs.map((c) => `<div class="job"><div class="job-role">${escapeHtml(c.name)}</div><div class="job-meta">${escapeHtml([c.issuer, c.year].filter(Boolean).join(" · "))}</div></div>`).join("")}` : ""}
+          ${langs.length ? `<h3>Languages</h3>${langs.map((l) => `<div class="job"><div class="job-role">${escapeHtml(l.name)}</div><div class="job-meta">${escapeHtml(l.level)}</div></div>`).join("")}` : ""}
         </div>
       </div>
-      ${state.skills.length ? `<h3>Habilidades</h3><div class="pills">${state.skills.map((s) => `<span class="pill">${escapeHtml(s)}</span>`).join("")}</div>` : ""}
+      ${state.skills.length ? `<h3>Skills</h3><div class="pills">${state.skills.map((s) => `<span class="pill">${escapeHtml(s)}</span>`).join("")}</div>` : ""}
     </div>`;
 }
 
-const TPL_LABEL = { modern: "Moderno", classic: "Clásico ATS", creative: "Creativo" };
+const TPL_LABEL = { modern: "Modern", classic: "Classic ATS", creative: "Creative" };
 
 function renderPreview() {
   const el = $("cvPreview");
@@ -288,9 +288,9 @@ function toast(msg) {
 function validateRequired() {
   const name = (state.personal.name || "").trim();
   const email = (state.personal.email || "").trim();
-  if (!name) return "El nombre es obligatorio para descargar el PDF.";
-  if (!email) return "El email es obligatorio para descargar el PDF.";
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return "Revisa el formato del email.";
+  if (!name) return "Name is required to download the PDF.";
+  if (!email) return "Email is required to download the PDF.";
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return "Please check the email format.";
   return "";
 }
 
@@ -299,7 +299,7 @@ async function downloadPdf() {
   if (err) { toast(err); return; }
   const btn = $("pdfBtn");
   btn.disabled = true;
-  btn.textContent = "Generando…";
+  btn.textContent = "Generating…";
   try {
     const res = await fetch("/api/generate-pdf", {
       method: "POST",
@@ -307,7 +307,7 @@ async function downloadPdf() {
       body: JSON.stringify(state)
     });
     if (!res.ok) {
-      let msg = "No se pudo generar el PDF.";
+      let msg = "Could not generate the PDF.";
       try {
         const data = await res.json();
         if (data.error) msg = data.error;
@@ -324,12 +324,12 @@ async function downloadPdf() {
     a.download = `CV-${slug || "curriculum"}.pdf`;
     a.click();
     URL.revokeObjectURL(url);
-    toast("PDF vectorial descargado.");
+    toast("PDF downloaded.");
   } catch (e) {
-    toast(e.message || "Error de red. ¿Está el servidor Node en marcha?");
+    toast(e.message || "Network error. Is the server running?");
   } finally {
     btn.disabled = false;
-    btn.textContent = "Descargar PDF";
+    btn.textContent = "Download PDF";
   }
 }
 
@@ -356,7 +356,7 @@ function applyAiModal() {
       if (!state.skills.includes(s)) state.skills.push(s);
     });
     persist(true);
-    toast(selected.length ? "Habilidades añadidas." : "No se seleccionó ninguna.");
+    toast(selected.length ? "Skills añadidas." : "No se seleccionó ninguna.");
   }
   if (aiDraft.type === "experience") {
     const i = aiDraft.index;
@@ -420,7 +420,7 @@ async function suggestSkillsAi() {
     const skills = (data.skills || []).filter(Boolean);
     if (!skills.length) { toast("La IA no devolvió habilidades."); return; }
     aiDraft = { type: "skills", skills, selected: skills.map((s) => !state.skills.includes(s)) };
-    $("aiTitle").textContent = "Habilidades sugeridas";
+    $("aiTitle").textContent = "Skills sugeridas";
     $("aiHint").textContent = "Activa las que quieras añadir. Las que ya tienes quedan desmarcadas.";
     $("aiBody").innerHTML = `<div class="ai-suggest">${skills.map((s, i) =>
       `<button type="button" class="${aiDraft.selected[i] ? "on" : ""}" data-ai-skill="${i}">${escapeHtml(s)}</button>`
@@ -490,7 +490,7 @@ function persist(rebuild) {
 function applyTheme(theme) {
   document.documentElement.dataset.theme = theme;
   localStorage.setItem(THEME_KEY, theme);
-  $("themeBtn").textContent = theme === "dark" ? "Claro" : "Oscuro";
+  $("themeBtn").textContent = theme === "dark" ? "Light" : "Dark";
 }
 
 function bindEvents() {
@@ -559,7 +559,7 @@ function bindEvents() {
     persist(true);
   });
   $("addLang").addEventListener("click", () => {
-    state.languages.push({ name: "", level: "Intermedio" });
+    state.languages.push({ name: "", level: "Intermediate" });
     persist(true);
   });
   $("addCert").addEventListener("click", () => {
@@ -607,7 +607,7 @@ function bindEvents() {
     fillPersonalFields();
     persist(true);
     $("overlay").classList.remove("show");
-    toast("Formulario vaciado.");
+    toast("Form cleared.");
   });
   $("themeBtn").addEventListener("click", () => {
     const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
