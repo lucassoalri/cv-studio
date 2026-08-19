@@ -1,0 +1,25 @@
+{
+  "name": "cv-studio",
+  "version": "3.0.0",
+  "description": "Interactive resume builder with live A4 preview and vector PDF export",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": "20.x"
+  },
+  "keywords": [
+    "resume",
+    "cv",
+    "pdf",
+    "saas",
+    "puppeteer"
+  ],
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@sparticuz/chromium": "^138.0.2",
+    "express": "^4.21.2",
+    "puppeteer-core": "^24.15.0"
+  }
+}

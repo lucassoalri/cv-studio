@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CV Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand"><span class="brand-mark">CV</span> CV Studio</div>
+    <div class="progress-wrap">
+      <div class="progress-label"><span id="progressText">Completado 0%</span><span id="progressHint">0/11</span></div>
+      <div class="progress-bar"><span id="progressFill"></span></div>
+    </div>
+    <div class="header-actions">
+      <button type="button" class="btn btn-ghost" id="themeBtn">Oscuro</button>
+      <button type="button" class="btn btn-ghost" id="clearBtn">Limpiar</button>
+      <button type="button" class="btn btn-primary" id="pdfBtn">Descargar PDF</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="editor" id="formRoot">
+      <section class="acc open">
+        <button type="button" class="acc-btn" data-acc>Datos personales <span class="acc-badge" id="badgePersonal">—</span><span class="chev">▾</span></button>
+        <div class="acc-body">
+          <div class="grid-2">
+            <div class="field"><label for="name">Nombre completo *</label><input id="name" type="text" autocomplete="name" placeholder="Ana Martínez" /></div>
+            <div class="field"><label for="title">Título profesional</label><input id="title" type="text" placeholder="Product Designer" /></div>
+            <div class="field"><label for="email">Email *</label><input id="email" type="email" autocomplete="email" placeholder="ana@email.com" /></div>
+            <div class="field"><label for="phone">Teléfono</label><input id="phone" type="tel" placeholder="+54 11 5555 1234" /></div>
+            <div class="field"><label for="location">Ubicación</label><input id="location" type="text" placeholder="Buenos Aires, AR" /></div>
+            <div class="field"><label for="linkedin">LinkedIn / Portfolio</label><input id="linkedin" type="text" placeholder="linkedin.com/in/ana" /></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="acc">
+        <button type="button" class="acc-btn" data-acc>Resumen <span class="acc-badge" id="badgeSummary">—</span><span class="hint counter" id="summaryCount">0 / 500</span><span class="chev">▾</span></button>
+        <div class="acc-body">
+          <div class="field">
+            <textarea id="summary" maxlength="500" placeholder="Quién eres, qué haces y qué valor aportas. 3–5 líneas."></textarea>
+            <span class="hint">Recomendado 200–400 caracteres.</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="acc open">
+        <button type="button" class="acc-btn" data-acc>Experiencia <span class="acc-badge" id="badgeExp">—</span><span class="chev">▾</span></button>
+        <div class="acc-body">
+          <div id="expList"></div>
+          <button type="button" class="add-btn" id="addExp">+ Agregar experiencia</button>
+        </div>
+      </section>
+
+      <section class="acc">
+        <button type="button" class="acc-btn" data-acc>Educación <span class="acc-badge" id="badgeEdu">—</span><span class="chev">▾</span></button>
+        <div class="acc-body">
+          <div id="eduList"></div>
+          <button type="button" class="add-btn" id="addEdu">+ Agregar educación</button>
+        </div>
+      </section>
+
+      <section class="acc">
+        <button type="button" class="acc-btn" data-acc>Habilidades <span class="acc-badge" id="badgeSkills">—</span><span class="chev">▾</span></button>
+        <div class="acc-body">
+          <div class="row-inline">
+            <input id="skillInput" type="text" placeholder="Escribe y pulsa Enter" />
+            <button type="button" id="addSkill">Agregar</button>
+          </div>
+          <div class="chips" id="skillChips"></div>
+        </div>
+      </section>
+
+      <section class="acc">
+        <button type="button" class="acc-btn" data-acc>Idiomas <span class="acc-badge" id="badgeLang">—</span><span class="chev">▾</span></button>
+        <div class="acc-body">
+          <div id="langList"></div>
+          <button type="button" class="add-btn" id="addLang">+ Agregar idioma</button>
+        </div>
+      </section>
+
+      <section class="acc">
+        <button type="button" class="acc-btn" data-acc>Certificaciones <span class="acc-badge" id="badgeCert">—</span><span class="chev">▾</span></button>
+        <div class="acc-body">
+          <div id="certList"></div>
+          <button type="button" class="add-btn" id="addCert">+ Agregar certificación</button>
+        </div>
+      </section>
+    </aside>
+
+    <section class="preview">
+      <div class="preview-bar">
+        <div class="seg" id="templateSeg">
+          <button type="button" data-tpl="modern" class="active">Moderno</button>
+          <button type="button" data-tpl="classic">Clásico ATS</button>
+          <button type="button" data-tpl="creative">Creativo</button>
+        </div>
+        <label class="color-wrap">Color <input type="color" id="accentColor" value="#0f766e" /></label>
+        <button type="button" class="icon-btn" id="zoomOut" aria-label="Alejar">−</button>
+        <span class="zoom-label" id="zoomLabel">100%</span>
+        <button type="button" class="icon-btn" id="zoomIn" aria-label="Acercar">+</button>
+        <button type="button" class="btn btn-ghost" id="zoomFit">Ajustar</button>
+      </div>
+      <div class="sheet-stage" id="sheetStage">
+        <div class="sheet-scale" id="sheetScale">
+          <div class="cv modern" id="cvPreview" style="--accent:#0f766e"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <div class="overlay" id="overlay">
+    <div class="modal">
+      <h3>¿Limpiar el formulario?</h3>
+      <p>Se vacía solo esta sesión. Nadie más ve tu CV: no se guarda en el servidor.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" id="cancelClear">Cancelar</button>
+        <button type="button" class="btn btn-danger" id="confirmClear">Limpiar todo</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
