@@ -24,3 +24,4 @@ Node · Express · vanilla HTML/CSS/JS · Puppeteer-core · Chromium
 No database, no payments, no API keys.
 
 See `LISTING.md` for SideProjectors copy.
+"# cv-studio" 
